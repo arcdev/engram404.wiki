@@ -3,7 +3,7 @@ originally posted 2017-01-18 at https://engram404.net/programmatically-unblockin
 update (2019-03-09)
 ===================
 
-Apparently, there’s a much easier way. 🙂
+Apparently, there's a much easier way. 🙂
 
 Use the PowerShell command: `Unblock-File`  
 Checkout the Docs [here](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/unblock-file?view=powershell-6)
@@ -12,9 +12,9 @@ original article
 ================
 
 Download a file on a current version of Windows and, inevitably, it will be blocked in some form.  
-For many file types this “block” doesn’t really matter, but for others it can either trigger the User Account Control prompt (for files like EXE) or might not even let the file work (for files like CHM, (compiled help html files)).
+For many file types this '"block'" doesn't really matter, but for others it can either trigger the User Account Control prompt (for files like EXE) or might not even let the file work (for files like CHM, (compiled help html files)).
 
-You can check to see if a file is blocked by looking at the file properties. In which case, you’ll see something like this:  
+You can check to see if a file is blocked by looking at the file properties. In which case, you'll see something like this:  
 
 ![image](https://user-images.githubusercontent.com/7281420/158066770-b01ebbd0-ad3b-42d6-b348-817ecec35a12.png)
 
@@ -33,15 +33,15 @@ And an example output:
 [ZoneTransfer]
 ZoneId=3
 ```
-In this case, Zone 3 is “INTERNET”. (see `URLZONE` later)
+In this case, Zone 3 is '"INTERNET'". (see `URLZONE` later)
 
 The simplest way to fix this is to empty this `Zone.Identifier` stream.  
-Let’s use a command prompt to do that:
+Let's use a command prompt to do that:
 
 ```
 type nul > 7z1604-x64.exe:Zone.Identifier
 ```
-It’s cheap. It’s simple. It’s built-in.  
+It's cheap. It's simple. It's built-in.  
 But it still leaves the stream present.
 
 Ok, how about a tool?
@@ -56,13 +56,13 @@ By the way, the writeup on the Streams page says:
 
 > Streams makes use of an undocumented native function for retrieving file stream information.
 
-This isn’t technically true anymore. I’m not sure which native function(s) his tool uses, but there are two documented ones now that should do the trick:  
+This isn't technically true anymore. I'm not sure which native function(s) his tool uses, but there are two documented ones now that should do the trick:  
 [FindFirstStreamW](https://msdn.microsoft.com/en-us/library/aa364424(VS.85).aspx)  
 [FindNextStreamW](https://msdn.microsoft.com/en-us/library/aa364430(VS.85).aspx)  
-Of course, that means using P/Invoke if you’re in C# or some other managed language.  
-Let’s skip that for now.
+Of course, that means using P/Invoke if you're in C# or some other managed language.  
+Let's skip that for now.
 
-### A quick side trip since we’re on the topic of alternate data streams.
+### A quick side trip since we're on the topic of alternate data streams.
 
 How do I know what streams a file has?  
 Conveniently, I found [this nice little write-up](https://blogs.technet.microsoft.com/askcore/2013/03/24/alternate-data-streams-in-ntfs/) that shows how to use PowerShell to list the streams, get their content, and even update their content.  
@@ -91,7 +91,7 @@ Now, back to our regularly scheduled program…
 
 So we can list the streams and see their content, and even update the streams, but how do we delete them?  
 Again, we can use a native method [DeleteFile](https://msdn.microsoft.com/en-us/library/aa363915(v=vs.85).aspx).  
-We’ll reference P/Invoke.net for the DllImport statement [here](http://pinvoke.net/default.aspx/kernel32/DeleteFile.html).
+We'll reference P/Invoke.net for the DllImport statement [here](http://pinvoke.net/default.aspx/kernel32/DeleteFile.html).
 ```cs
 [System.Runtime.InteropServices.DllImport("kernel32.dll", SetLastError = true)]
 [return: System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.Bool)]
@@ -102,7 +102,7 @@ static void Main(string[] args)
     var success = DeleteFile(@"d:\temp\down\sample.exe:Zone.Identifier");
 }
 ```
-And this works swimmingly. But I can’t help feeling “dirty.” We’re using an implementation detail which _could_ be changed in the future. Is there a supported way?
+And this works swimmingly. But I can't help feeling '"dirty.'" We're using an implementation detail which _could_ be changed in the future. Is there a supported way?
 
 A better way
 ------------
@@ -112,7 +112,7 @@ The supported method for working with these Zone Identifiers is with the [Persis
 Fortunately, for us IPersistFile is already available in .NET in the System.Runtime.InteropServices.ComTypes namespace [here](https://msdn.microsoft.com/en-us/library/system.runtime.interopservices.comtypes.ipersistfile(v=vs.110).aspx).
 
 That leaves us with IZoneIdentifier.  
-The documentation states that it’s defined in urlmon.h. (I always have the hardest time finding these header files, but this one was already present for me at C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.14393.0\\um.) That leaves translating C++ into C# code.
+The documentation states that it's defined in urlmon.h. (I always have the hardest time finding these header files, but this one was already present for me at C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.14393.0\\um.) That leaves translating C++ into C# code.
 
 How I went from:
 ```c
@@ -144,12 +144,12 @@ public interface IZoneIdentifier //: IUnknown
 }
 ```
 
-is an entirely different (set of) topic(s) – but it’s probably fairly straightforward if you know/remember any C++.
+is an entirely different (set of) topic(s) – but it's probably fairly straightforward if you know/remember any C++.
 
-If you noticed in the `IZoneIdentifier`, there’s a method called Remove that looks like promising.  
-Let’s write some (C#) code.
+If you noticed in the `IZoneIdentifier`, there's a method called Remove that looks like promising.  
+Let's write some (C#) code.
 
-First, let’s tell .NET how to find the `PersistentZoneIdentifier` object:
+First, let's tell .NET how to find the `PersistentZoneIdentifier` object:
 
 ```cs
 [ComImport]
@@ -159,7 +159,7 @@ public class PersistentZoneIdentifier //: IZoneIdentifier, IPersistFile
 {
 }
 ```
-Next, let’s start using it:
+Next, let's start using it:
 ```cs
 // need to cast because we can't directly implement the interface in C# code
 var persistFile = (IPersistFile) new PersistentZoneIdentifier();
@@ -174,12 +174,12 @@ persistFile.Save(filename, true);
 Marshal.ReleaseComObject(persistFile);
 Marshal.ReleaseComObject(zoneId);
 ```
-Note: this is a really brief and rather “fragile” implementation, but it gets the point across.
+Note: this is a really brief and rather '"fragile'" implementation, but it gets the point across.
 
-And that’s about it.  
+And that's about it.  
 If you want a full-blown implementation as both a library and a console app along with the definitions for STGM and URLZONE, check out my GitHub project: [UnblockFiles](https://github.com/arcdev/UnblockFiles).
 
 ### Shout-outs
 
 This [stackoverflow article](https://stackoverflow.com/questions/6374673/unblock-file-from-within-net-4-c-sharp) got me started.  
-citizenmatt’s code on GitHub([here](https://github.com/citizenmatt/UnblockZoneIdentifier)) helped quite a bit, too.
+citizenmatt's code on GitHub([here](https://github.com/citizenmatt/UnblockZoneIdentifier)) helped quite a bit, too.

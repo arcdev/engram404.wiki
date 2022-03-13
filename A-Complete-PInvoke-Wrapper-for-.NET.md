@@ -12,15 +12,15 @@ I found myself, again, needing the power of the direct windows functions and PIn
 
 I thought I had found one in  http://www.xinterop.com/, but alas this just seems to be a tool to generate some type of wrapper (and still requires the header file).
 
-I searched a bit more and still nothing.  I’m admittedly surprised that I haven’t come across anything, yet.  Maybe it’s worth trying again…
+I searched a bit more and still nothing.  I'm admittedly surprised that I haven't come across anything, yet.  Maybe it's worth trying again…
 
 ### Update – 2016.05.03
 
 I think I found it!
 
-[Managed Windows API](https://sourceforge.net/projects/mwinapi/?source=typ_redirect) on SourceForge  appears to have created exactly what I was looking for. There’s more documentation [here](http://mwinapi.sourceforge.net/).
+[Managed Windows API](https://sourceforge.net/projects/mwinapi/?source=typ_redirect) on SourceForge  appears to have created exactly what I was looking for. There's more documentation [here](http://mwinapi.sourceforge.net/).
 
-I’ll look into it some more as time permits and probably write a bit more…
+I'll look into it some more as time permits and probably write a bit more…
 
 ### Update - 2022.03.13
 Microsoft is creating their own!!

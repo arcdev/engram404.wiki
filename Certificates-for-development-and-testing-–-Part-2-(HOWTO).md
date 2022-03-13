@@ -2,7 +2,7 @@ originally posted 2016-07-13 at https://engram404.net/certificates-for-developme
 
 Feel free to skip to the [Summary](#summary) at the end.
 
-If you’d like to start with directory template and config file, you can download it from [certs](https://engram404.net/wp-content/uploads/2016/07/certs.zip) and unzip it to `c:\tools\openssl\certs\`. (It also contains a web.config for IIS to serve PEM files; plus a README.txt with a similar summary to what’s below.)
+If you'd like to start with directory template and config file, you can download it from [certs](https://engram404.net/wp-content/uploads/2016/07/certs.zip) and unzip it to `c:\tools\openssl\certs\`. (It also contains a web.config for IIS to serve PEM files; plus a README.txt with a similar summary to what's below.)
 
  
 
@@ -11,12 +11,12 @@ Detailed Steps
 
 If you want the background, check out [Part 1](https://engram404.net/2016/06/26/certificates-for-development-and-testing/).
 
-I assume you’re here because you want the steps to create your own certificates (for non-production use).
+I assume you're here because you want the steps to create your own certificates (for non-production use).
 
-We’re going to use an open-source tool called [OpenSSL](https://www.openssl.org/).  
-I’m too lazy to build the binaries myself, so I picked mine from [https://indy.fulgan.com/SSL/](https://indy.fulgan.com/SSL/). At the time, the latest version was 1.0.2h so that’s what I used. ([direct 64-bit Windows link](https://indy.fulgan.com/SSL/openssl-1.0.2h-x64_86-win64.zip))
+We're going to use an open-source tool called [OpenSSL](https://www.openssl.org/).  
+I'm too lazy to build the binaries myself, so I picked mine from [https://indy.fulgan.com/SSL/](https://indy.fulgan.com/SSL/). At the time, the latest version was 1.0.2h so that's what I used. ([direct 64-bit Windows link](https://indy.fulgan.com/SSL/openssl-1.0.2h-x64_86-win64.zip))
 
-I’ll be using the following:
+I'll be using the following:
 
 ```
 CA (Certificate Authority)
@@ -38,19 +38,19 @@ IP Address #2
 password
     test1234
 ```
-I’m assuming you can unzip the archive. I put mine at `c:\tools\openssl` so all of my paths will be based on that.  
+I'm assuming you can unzip the archive. I put mine at `c:\tools\openssl` so all of my paths will be based on that.  
 Open a command prompt (best to **Run as Administrator**) and navigate to that directory (cd `c:\tools\openssl`)
 
-OpenSSL stores a lot of information in a configuration file. You can either specify the configuration file on the command-line for each command, or we can simply set an environment variable. We’ll do the latter.  
+OpenSSL stores a lot of information in a configuration file. You can either specify the configuration file on the command-line for each command, or we can simply set an environment variable. We'll do the latter.  
 `SET OPENSSL\_CONF=.\certs\config\openssl.cnf`
 
 `c:\tools\openssl>SET OPENSSL\_CONF=.\certs\config\openssl.cnf`
 
-### Now, we’re going to pretend to be the CA (Certificate Authority).
+### Now, we're going to pretend to be the CA (Certificate Authority).
 
 (This step really only needs to be done once – no matter how many server authentication certificates you create later.)
 
-*   Generate a private key (I’m calling my CA ‘Lake House’ just for grins.)
+*   Generate a private key (I'm calling my CA ‘Lake House' just for grins.)
 
 `openssl genrsa -out ./certs/private/lake-house-root-CA.key 4096`
 
@@ -61,7 +61,7 @@ Generating RSA private key, 4096 bit long modulus
 ............................................................................................................++
 e is 65537 (0x10001)
 
-*   Generate a certificate using that private key (this is what we’ll ‘trust’ on the various devices)
+*   Generate a certificate using that private key (this is what we'll ‘trust' on the various devices)
 
 openssl req -x509 -new -nodes -key ./certs/private/lake-house-root-CA.key -days 3650 -out ./certs/ca/lake-house-root-CA.pem
 
@@ -80,27 +80,27 @@ Organization Name (eg, company) [Lake House]:
 Organizational Unit Name (eg, section) [IT]:
 Common Name (e.g. for CA enter a company name like Lake House; for request enter a server name) []:Lake House CA
 ```
-You’ll be asked for a bunch questions, just answer them with whatever makes sense. (These don’t really matter much.)  
-I do, however, recommend that the **Common Name** end in ‘CA’. This will be easier to keep track of which certificate is which later on.
+You'll be asked for a bunch questions, just answer them with whatever makes sense. (These don't really matter much.)  
+I do, however, recommend that the **Common Name** end in ‘CA'. This will be easier to keep track of which certificate is which later on.
 
 *   _(optional)_Combine the CA private and public keys
 
-(this isn’t really necessary, but give you a nice way to combine them and store them in the Windows Certificate store, if you like)  
+(this isn't really necessary, but give you a nice way to combine them and store them in the Windows Certificate store, if you like)  
 `openssl pkcs12 -export -out ./certs/ca/lake-house-root-CA-combined.pfx -inkey ./certs/private/lake-house-root-CA.key -in ./certs/ca/lake-house-root-CA.pem -passin pass:test1234 -passout pass:test1234`
 
 ```
 c:\tools\openssl>openssl pkcs12 -export -out ./certs/ca/lake-house-root-CA-combined.pfx -inkey ./certs/private/lake-house-root-CA.key -in ./certs/ca/lake-house-root-CA.pem -passin pass:test1234 -passout pass:test1234
 ```
 
-Now that we have a CA public key, we’ll want to install that on whatever devices need to trust the servers we have.  
-For Windows, you’ll put that certificate in the **Trusted Root Certification Authorities** store.  
+Now that we have a CA public key, we'll want to install that on whatever devices need to trust the servers we have.  
+For Windows, you'll put that certificate in the **Trusted Root Certification Authorities** store.  
 For Android, Settings -> Lock screen and security -> Other security settings -> Install from device storage.  
-(Note: when installing in Android be sure to _confirm_ that your certificate is now visible. If not, stop here and review. There’s no point going any farther – assuming you need an Android device to trust you.)  
+(Note: when installing in Android be sure to _confirm_ that your certificate is now visible. If not, stop here and review. There's no point going any farther – assuming you need an Android device to trust you.)  
 (Tip: copying the PEM certificate and changing the extension to CRT makes it easier to install on Android. Keep a PEM copy around for our later steps, though.)
 
-### Ok, we’ve got our CA all setup, so let’s pretend to be a client who needs to request a certificate in order to be able to authenticate their server to its users.
+### Ok, we've got our CA all setup, so let's pretend to be a client who needs to request a certificate in order to be able to authenticate their server to its users.
 
-We’re going to create a Certificate Signing Request (CSR) – for each server we want to authenticate.
+We're going to create a Certificate Signing Request (CSR) – for each server we want to authenticate.
 
 *   open up the **openssl.cnf**
 
@@ -111,7 +111,7 @@ We’re going to create a Certificate Signing Request (CSR) – for each server 
 
 Back to the command prompt…
 
-*   generate a private key and CSR for our server named ‘kaatu’ (which in my example is known by other names as well- see the config.cnf file `alt_names`
+*   generate a private key and CSR for our server named ‘kaatu' (which in my example is known by other names as well- see the config.cnf file `alt_names`
 
 `openssl req -new -out ./certs/requests/klaatu.csr -keyout ./certs/private/klaatu.key -newkey rsa:4096 -passout pass:test1234`
 
@@ -137,7 +137,7 @@ Organizational Unit Name (eg, section) \[IT\]:
 Common Name (e.g. for CA enter a company name like Lake House; for request enter a server name) \[\]:klaatu
 ```
 
-(Note: if you were a real organization requesting certificates, you might choose to generate a single private key for the organization and individual CSRs for the each server. We’ll just combine the two since there’s no harm either way.)
+(Note: if you were a real organization requesting certificates, you might choose to generate a single private key for the organization and individual CSRs for the each server. We'll just combine the two since there's no harm either way.)
 
 *   _(optional)_ print out the details of the request – especially, if you want to see all of the subjectAltName entries
 
@@ -231,9 +231,9 @@ Certificate Request:
          bf:a4:1b:4c:5a:1d:4a:68
 ```
 
-In the real world, we’d send this CSR off to a CA to sign for us.
+In the real world, we'd send this CSR off to a CA to sign for us.
 
-### In our case, we _are_ the CA, so let’s go back to pretending to be the CA.
+### In our case, we _are_ the CA, so let's go back to pretending to be the CA.
 
 *   sign the CSR with our CA cert & private key
 
@@ -288,8 +288,8 @@ Data Base Updated
 C:\tools\openssl>openssl pkcs12 -export -out ./certs/newcerts/klaatu-pk.pfx -inkey ./certs/private/klaatu.key -in ./certs/newcerts/klaatu.crt -passin pass:test1234 -passout pass:test1234
 ```
 
-Import the PFX certificate into the Windows Certificate Store in Web Hosting (or Personal, if you’re using a version of Windows/IIS without the Web Hosting store). I recommend marking the private key as exportable.  
-(Note: do _not_ import the CRT file as it doesn’t have a private key and won’t work.  
+Import the PFX certificate into the Windows Certificate Store in Web Hosting (or Personal, if you're using a version of Windows/IIS without the Web Hosting store). I recommend marking the private key as exportable.  
+(Note: do _not_ import the CRT file as it doesn't have a private key and won't work.  
 (optional) Right-click on the new certificate (in the Windows Certificate Store), choose Properties, and enter a **Friendly Name** so you can easily identify your certificate.
 
 Finally, configure IIS to use the certificate.
@@ -299,7 +299,7 @@ Finally, configure IIS to use the certificate.
 Summary
 -------
 
-Let’s summarize all of that:
+Let's summarize all of that:
 
 1.  get OpenSSL (e.g. [link](https://indy.fulgan.com/SSL/))  
     unzip it to `c:\tools\openssl\`
@@ -328,7 +328,7 @@ as the Certificate Authority
     
     `openssl pkcs12 -export -out ./certs/ca/lake-house-root-CA-combined.pfx -inkey ./certs/private/lake-house-root-CA.key -in ./certs/ca/lake-house-root-CA.pem -passin pass:test1234 -passout pass:test1234`
     
-8.  install the public CA certificate (PEM) on any device that needs to trust the server certificates we’re about to create
+8.  install the public CA certificate (PEM) on any device that needs to trust the server certificates we're about to create
 9.  _(optional)_ make a copy of the PEM certificate and change the extension to CRT – Android installs a CRT more easily
 
 as the client organization

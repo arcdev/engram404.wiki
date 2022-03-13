@@ -1,7 +1,7 @@
 originally posted 2017-11-25 at https://engram404.net/list-installed-software-with-powershell/
 
 Sometimes you just need list of all of the software installed on your Windows machine.  
-As with anything, there’s lots of ways to accomplish it, but the fastest one I’ve found is reading the Registry.  
+As with anything, there's lots of ways to accomplish it, but the fastest one I've found is reading the Registry.  
 Thus, I give you a PowerShell script that reads:
 
 *   the local machine key (HKLM)
@@ -60,4 +60,4 @@ Write-Host "wrote to $outfile"
 # use this to automatically copy the saved file to the clipboard
 #$outfile | clip
 ```
-P.S. Here’s [another way](https://blogs.technet.microsoft.com/heyscriptingguy/2011/11/13/use-powershell-to-quickly-find-installed-software/) to approach it.
+P.S. Here's [another way](https://blogs.technet.microsoft.com/heyscriptingguy/2011/11/13/use-powershell-to-quickly-find-installed-software/) to approach it.

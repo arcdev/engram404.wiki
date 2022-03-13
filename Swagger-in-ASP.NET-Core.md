@@ -1,6 +1,6 @@
 originally posted 2018-11-09 at https://engram404.net/swagger-in-asp-net-core/
 
-I swear every time I start up a new ASP.NET Core API project and try to follow the [Get started with Swashbuckle and ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/tutorials/getting-started-with-swashbuckle?view=aspnetcore-2.1&tabs=visual-studio), _something_ seems to go wrong. So here’s my take on it…
+I swear every time I start up a new ASP.NET Core API project and try to follow the [Get started with Swashbuckle and ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/tutorials/getting-started-with-swashbuckle?view=aspnetcore-2.1&tabs=visual-studio), _something_ seems to go wrong. So here's my take on it…
 
 First, add the NuGet Package
 ----------------------------
@@ -51,4 +51,4 @@ In the future...
 --------------
 
 I love the fact that the Swagger UI allows us to invoke the various exposed endpoints, but I _hate_ the fact that I have to click on both the **method** and the **Try it out** button.  
-At some point, I’ll work on the static elements necessary to essentially _always_ make it seem like you clicked on **Try it out**.
+At some point, I'll work on the static elements necessary to essentially _always_ make it seem like you clicked on **Try it out**.

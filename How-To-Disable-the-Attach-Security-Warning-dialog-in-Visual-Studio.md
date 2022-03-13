@@ -7,10 +7,10 @@ In Visual Studio, when you try to attach to an already running process that is o
 
 ![image](https://user-images.githubusercontent.com/7281420/158065366-d4800801-563d-43ed-a16d-b3398d1e9186.png)
 
-Once in a while this isn’t bad, but when you have to do this repeatedly throughout the day, you get inured to it and don’t even see the dialog thereby becoming just a waste of time.
+Once in a while this isn't bad, but when you have to do this repeatedly throughout the day, you get inured to it and don't even see the dialog thereby becoming just a waste of time.
 
 If this is something you do often, you may simply want to disable this dialog entirely.  
-Fortunately, there’s already an MSDN article on it [here](https://msdn.microsoft.com/en-us/library/ms241736.aspx).
+Fortunately, there's already an MSDN article on it [here](https://msdn.microsoft.com/en-us/library/ms241736.aspx).
 
 #### For those too lazy to go to the MSDN article, or read through it, just add this to your registry and restart VS. (Note: this is for VS2015)
 ```
@@ -20,7 +20,7 @@ type = DWORD
 value = 1
 ```
 
-#### For those who’d like a PowerShell script (adapted from this [one](https://blogs.technet.microsoft.com/heyscriptingguy/2015/04/02/update-or-add-registry-key-value-with-powershell/)):
+#### For those who'd like a PowerShell script (adapted from this [one](https://blogs.technet.microsoft.com/heyscriptingguy/2015/04/02/update-or-add-registry-key-value-with-powershell/)):
 
 ```powershell
 $path = 'HKCU:\\SOFTWARE\\Microsoft\\VisualStudio\\14.0\\Debugger';

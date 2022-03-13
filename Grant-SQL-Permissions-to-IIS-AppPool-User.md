@@ -1,14 +1,14 @@
 originally posted 2017-11-25 at https://engram404.net/grant-sql-permissions-to-iis-apppool-user/
 
-Really, I’m just tired of looking for this repeatedly…
+Really, I'm just tired of looking for this repeatedly…
 
 When you create a new AppPool in IIS, by default, it uses an **Identity** of ApplicationPoolIdentity.  
 This actual creates a local Windows users called `IIS AppPool\PoolName`.
 For example, if you create an AppPool named **BelfastPool**, then the user name will be `IIS AppPool\BelfastPool`.
 
 If it tries to access SQL Server, then you need to tell SQL Server to allow the AppPool user to have access.  
-You’ll also need to add that SQL user to appropriate roles. (For developers, we’re lazy, so we can just use **db_owner**.)  
-Here’s the T-SQL (for a database named `BelfastDB` and an AppPool named `BelfastPool`):
+You'll also need to add that SQL user to appropriate roles. (For developers, we're lazy, so we can just use **db_owner**.)  
+Here's the T-SQL (for a database named `BelfastDB` and an AppPool named `BelfastPool`):
 
 ```sql
 USE BelfastDB;
