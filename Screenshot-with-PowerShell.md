@@ -56,9 +56,9 @@ function Save-Screen([int] $screenIndex){
 Then you can call it repeatedly.
 
 To save each screen:
-
+```powershell
 Save-Screen
-
+```
 To save a particular screen index (0 is shown here).
 
 ```powershell
