@@ -37,16 +37,16 @@ public class DayChecker : IDayChecker
 
 public class Payroll : IPayroll
 {
-	private readonly IDayChecker \_dayChecker;
+	private readonly IDayChecker _dayChecker;
 
 	public Payroll(IDayChecker dayChecker)
 	{
-		\_dayChecker = dayChecker;
+		_dayChecker = dayChecker;
 	}
 
 	public bool DoIGetPaid(int dateNumber)
 	{
-		if (\_dayChecker.IsItPayday(1))
+		if (dayChecker.IsItPayday(1))
 		{
 			return true;
 		}
@@ -128,7 +128,7 @@ Sanity check. Something can’t possibly be right. If nothing else, we’ve fail
 If you read the implementation of DoIGetPaid closely, then you noticed this line (that’s line 21 in the second code block above):
 
 ```cs
-if (\_dayChecker.IsItPayday(1))
+if (_dayChecker.IsItPayday(1))
 ```
 
 It always passes in 1.
@@ -169,7 +169,7 @@ Let’s fix that to so the test passes.
 ```cs
 public bool DoIGetPaid(int dateNumber)
 {
-	if (\_dayChecker.IsItPayday(dateNumber))
+	if (_dayChecker.IsItPayday(dateNumber))
 	{
 		return true;
 	}
