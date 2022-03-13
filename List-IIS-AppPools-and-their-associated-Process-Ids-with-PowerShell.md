@@ -1,4 +1,4 @@
-originall posted 2017-04-22 at https://engram404.net/list-iis-apppools-and-their-associated-process-ids-with-powershell/
+originally posted 2017-04-22 at https://engram404.net/list-iis-apppools-and-their-associated-process-ids-with-powershell/
 
 When doing ASP.NET development chances are you have quite a few AppPools running.  
 Last I checked there was no way within IIS Manager to see what actual process ids (w3wp.exe) are associated with any given AppPool.  
