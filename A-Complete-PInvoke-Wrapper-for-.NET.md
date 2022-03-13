@@ -21,3 +21,7 @@ I think I found it!
 [Managed Windows API](https://sourceforge.net/projects/mwinapi/?source=typ_redirect) on SourceForge  appears to have created exactly what I was looking for. There’s more documentation [here](http://mwinapi.sourceforge.net/).
 
 I’ll look into it some more as time permits and probably write a bit more…
+
+### Update - 2022.03.13
+Microsoft is creating their own!!
+check it out at [dotnet/pinvoke](https://github.com/dotnet/pinvoke)
