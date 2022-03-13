@@ -112,7 +112,7 @@ The supported method for working with these Zone Identifiers is with the [Persis
 Fortunately, for us IPersistFile is already available in .NET in the System.Runtime.InteropServices.ComTypes namespace [here](https://msdn.microsoft.com/en-us/library/system.runtime.interopservices.comtypes.ipersistfile(v=vs.110).aspx).
 
 That leaves us with IZoneIdentifier.  
-The documentation states that it's defined in urlmon.h. (I always have the hardest time finding these header files, but this one was already present for me at C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.14393.0\\um.) That leaves translating C++ into C# code.
+The documentation states that it's defined in urlmon.h. (I always have the hardest time finding these header files, but this one was already present for me at C:\Program Files (x86)\Windows Kits\10\Include\10.0.14393.0\um.) That leaves translating C++ into C# code.
 
 How I went from:
 ```c
@@ -153,7 +153,7 @@ First, let's tell .NET how to find the `PersistentZoneIdentifier` object:
 
 ```cs
 [ComImport]
-[Guid("0968e258-16c7-4dba-aa86-462dd61e31a3")] // HKEY\_CLASSES\_ROOT\\Wow6432Node\\AppID\\{0968e258-16c7-4dba-aa86-462dd61e31a3}
+[Guid("0968e258-16c7-4dba-aa86-462dd61e31a3")] // HKEY\_CLASSES\_ROOT\Wow6432Node\AppID\{0968e258-16c7-4dba-aa86-462dd61e31a3}
 // this is a ComImport so we don't actually implement the interfaces
 public class PersistentZoneIdentifier //: IZoneIdentifier, IPersistFile
 {

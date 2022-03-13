@@ -14,7 +14,7 @@ Fortunately, there's already an MSDN article on it [here](https://msdn.microsoft
 
 #### For those too lazy to go to the MSDN article, or read through it, just add this to your registry and restart VS. (Note: this is for VS2015)
 ```
-HKEY\_CURRENT\_USER\\SOFTWARE\\Microsoft\\VisualStudio\\14.0\\Debugger  
+HKEY\_CURRENT\_USER\SOFTWARE\Microsoft\VisualStudio\14.0\Debugger  
 keyname = DisableAttachSecurityWarning  
 type = DWORD  
 value = 1
@@ -23,7 +23,7 @@ value = 1
 #### For those who'd like a PowerShell script (adapted from this [one](https://blogs.technet.microsoft.com/heyscriptingguy/2015/04/02/update-or-add-registry-key-value-with-powershell/)):
 
 ```powershell
-$path = 'HKCU:\\SOFTWARE\\Microsoft\\VisualStudio\\14.0\\Debugger';
+$path = 'HKCU:\SOFTWARE\Microsoft\VisualStudio\14.0\Debugger';
 $name = 'DisableAttachSecurityWarning';
 $value = 2;
 

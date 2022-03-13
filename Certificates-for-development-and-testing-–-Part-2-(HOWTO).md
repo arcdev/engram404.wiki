@@ -241,7 +241,7 @@ In the real world, we'd send this CSR off to a CA to sign for us.
 
 ```
 C:\tools\openssl>openssl ca -cert ./certs/ca/lake-house-root-CA.pem -keyfile ./certs/private/lake-house-root-CA.key -in ./certs/requests/klaatu.csr -out ./certs/newcerts/klaatu.crt -batch -create\_serial
-Using configuration from .\\certs\\config\\openssl.cnf
+Using configuration from .\certs\config\openssl.cnf
 Check that the request matches the signature
 Signature ok
 Certificate Details:
@@ -314,7 +314,7 @@ as the Certificate Authority
 
 4.  set the configuration file environment variable
     
-    `SET OPENSSL\_CONF=.\\certs\\config\\openssl.cnf`
+    `SET OPENSSL\_CONF=.\certs\config\openssl.cnf`
     
 5.  generate a CA private key (example CA is named **Lake House**
     
