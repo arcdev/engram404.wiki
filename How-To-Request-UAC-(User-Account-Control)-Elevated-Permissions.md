@@ -28,7 +28,7 @@ Let's start with a simple console app (in C#) that tells us if we're running as 
 ```cs
 using System;
 using System.Security.Principal;
-static void Main(string\[\] args){
+static void Main(string[] args){
 	Console.WriteLine(IsUserAdministrator());
 }
 public static bool IsUserAdministrator()

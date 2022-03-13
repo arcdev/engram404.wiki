@@ -28,7 +28,7 @@ Next, I started with a basic WinForms app in C# and tried to coerce it into what
 
 I managed to make my form transparent, but then lost the mouse movements events.  After casting about, I found this great [post](http://www.dylansweb.com/2014/10/low-level-global-keyboard-hook-sink-in-c-net/) on capturing low level events.  That got me started with the keyboard and I expanded on it to make the mouse events work.
 
-It's worth noting that only a couple Windows Hook messages can be captured in managed code \[[MSDN](https://support.microsoft.com/en-us/kb/318804)\]
+It's worth noting that only a couple Windows Hook messages can be captured in managed code [[MSDN](https://support.microsoft.com/en-us/kb/318804)]
 
 > Except for the WH_KEYBOARD_LL low-level hook and the WH_MOUSE_LL low-level hook, you cannot implement global hooks in the Microsoft .NET Framework. To install a global hook, a hook must have a native DLL export to inject itself in another process that requires a valid, consistent function to call into. This behavior requires a DLL export. The .NET Framework does not support DLL exports. Managed code has no concept of a consistent value for a function pointer because these function pointers are proxies that are built dynamically.
 > 
@@ -50,7 +50,7 @@ So, I figured that I'd go look at what the AHK script was doing.  After a lot o
 
 I tried the same thing with pure, well _mostly_ pure (I still needed the WM_MOUSE_LL hook), .NET forms.  For whatever reason, I couldn't get my forms to be any less than 2 pixels wide. '"_That works!_'" you might say.  But, no, not for me.  I wanted 1 pixel.  '"_But, why?_'" you ask.  Because otherwise, the solution isn't any better than the AHK one.  Sigh… moving on…
 
-Since AHK uses C++, I opened my browser to the trusty [pinvoke.net](http://www.pinvoke.net/index.aspx).  Ah, the beauty and clutter of well-meaning, but disorganized developers.  Seriously, it's a fantastic resource – especially when combined with MSDN.  I took all of this and started creating a native Win32 API calls from C# to register a new \[window\] class and create it.  \[sidebar: check out my upcoming post [A Complete PInvoke Wrapper for .NET](https://engram404.net/2016/04/13/a-complete-pinvoke-wrapper-for-net/)\] Except….every time I tried to create the class the program unceremoniously crashed.  Ok… not gonna fight with that.  Let's try something else…
+Since AHK uses C++, I opened my browser to the trusty [pinvoke.net](http://www.pinvoke.net/index.aspx).  Ah, the beauty and clutter of well-meaning, but disorganized developers.  Seriously, it's a fantastic resource – especially when combined with MSDN.  I took all of this and started creating a native Win32 API calls from C# to register a new [window] class and create it.  [sidebar: check out my upcoming post [A Complete PInvoke Wrapper for .NET](https://engram404.net/2016/04/13/a-complete-pinvoke-wrapper-for-net/)] Except….every time I tried to create the class the program unceremoniously crashed.  Ok… not gonna fight with that.  Let's try something else…
 
 #### Back to invalidating regions.
 
@@ -62,7 +62,7 @@ It still seemed that the painting wasn't quite right and that the clicks didn't 
 
 Of course, now that I'm invalidating regions, I'm curious to go back to drawing directly on the desktop instead of needing a transparent form.  (Incidentally, check out my upcoming post [Creating a Transparent Form](https://engram404.net/2016/04/13/creating-a-transparent-form/).)
 
-\[update 2016.04.14\]
+[update 2016.04.14]
 
 I tried the direct draw on the desktop, but the issue appears to be that when any other window is invalidated the lines that we drew get erased.  That's not gonna help much… Back to cleaning up my TopMost, Transparent form…
 

@@ -129,12 +129,12 @@ There are quite a few fields but you can leave some blank
 For some fields there will be a default value,
 If you enter '.', the field will be left blank.
 -----
-Country Name (2 letter code) \[US\]:
-State or Province Name (full name) \[Ohio\]:
-Locality Name (eg, city) \[Columbus\]:
-Organization Name (eg, company) \[Lake House\]:
-Organizational Unit Name (eg, section) \[IT\]:
-Common Name (e.g. for CA enter a company name like Lake House; for request enter a server name) \[\]:klaatu
+Country Name (2 letter code) [US]:
+State or Province Name (full name) [Ohio]:
+Locality Name (eg, city) [Columbus]:
+Organization Name (eg, company) [Lake House]:
+Organizational Unit Name (eg, section) [IT]:
+Common Name (e.g. for CA enter a company name like Lake House; for request enter a server name) []:klaatu
 ```
 
 (Note: if you were a real organization requesting certificates, you might choose to generate a single private key for the organization and individual CSRs for the each server. We'll just combine the two since there's no harm either way.)

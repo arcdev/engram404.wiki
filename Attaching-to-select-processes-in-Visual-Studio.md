@@ -34,7 +34,7 @@ You can see that, while VS can tell you the process owner, you'll still have to 
 ### The original solution
 
 In Visual Studio 2012, I wrote a simple little add-in that would inject new menu items into the Debug menu with some preconfigured process-and-owner combinations. (The configuration was stored in an XML file – I was lazy.)  
-This worked phenomenally well…until the Visual Studio team removed the support add-ins entirely. (They were technically deprecated in VS2013, but were completely removed in VS2015, if I recall correctly. \[[link](https://msdn.microsoft.com/en-us/library/dn246938(v=vs.120).aspx)\])
+This worked phenomenally well…until the Visual Studio team removed the support add-ins entirely. (They were technically deprecated in VS2013, but were completely removed in VS2015, if I recall correctly. [[link](https://msdn.microsoft.com/en-us/library/dn246938(v=vs.120).aspx)])
 
 My first thought was simply to convert my add-in to a VSPackage, but that was more difficult than Microsoft makes it appear (due to the differences in the framework).  
 The next thought was to look for any existing extension.  

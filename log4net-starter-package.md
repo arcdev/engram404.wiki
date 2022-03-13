@@ -22,28 +22,28 @@ Now, the good stuff:
 	<!-- for intellisense put the log4net.xml in C:\Program Files (x86)\Microsoft Visual Studio 10.0\Xml\Schemas -->
 	<appender name="DebugAppender" type="log4net.Appender.DebugAppender">
 		<layout type="log4net.Layout.PatternLayout">
-			<conversionPattern value="\[%thread\]:%-5level %logger.%method %message%newline" />
+			<conversionPattern value="[%thread]:%-5level %logger.%method %message%newline" />
 		</layout>
 	</appender>
 	<appender name="ConsoleAppender" type="log4net.Appender.ConsoleAppender">
 		<layout type="log4net.Layout.PatternLayout">
-			<conversionPattern value="\[%thread\]:%-5level %logger.%method %message%newline" />
+			<conversionPattern value="[%thread]:%-5level %logger.%method %message%newline" />
 		</layout>
 	</appender>
 	<appender name="TraceAppender" type="log4net.Appender.TraceAppender" >
 		<layout type="log4net.Layout.PatternLayout">
-			<conversionPattern value="\[%thread\]:%-5level %logger.%method %message%newline" />
+			<conversionPattern value="[%thread]:%-5level %logger.%method %message%newline" />
 		</layout>
 	</appender>
 	<appender name="RollingFileAppender" type="log4net.Appender.RollingFileAppender">
-		<file type="log4net.Util.PatternString" value="Logs\YourNameHere-\[%processid\].log" />
+		<file type="log4net.Util.PatternString" value="Logs\YourNameHere-[%processid].log" />
 		<appendToFile value="true" />
 		<rollingStyle value="Date" />
 		<datePattern value="yyyyMMdd" />
 		<maxSizeRollBackups value="32" />
 		<preserveLogFileNameExtension value="true" />
 		<layout type="log4net.Layout.PatternLayout">
-			<conversionPattern value="%date \[%thread\] %-5level %logger.%method - %message%newline" />
+			<conversionPattern value="%date [%thread] %-5level %logger.%method - %message%newline" />
 		</layout>
 		<!-- ignore logs to this logger/class -->
 		<filter type="log4net.Filter.LoggerMatchFilter">
@@ -56,14 +56,14 @@ Now, the good stuff:
 		</filter>
 	</appender>
 	<appender name="LogSinkFoo-RollingFileAppender" type="log4net.Appender.RollingFileAppender">
-		<file type="log4net.Util.PatternString" value="Logs\LogSinkFoo-\[%processid\].log" />
+		<file type="log4net.Util.PatternString" value="Logs\LogSinkFoo-[%processid].log" />
 		<appendToFile value="true" />
 		<rollingStyle value="Date" />
 		<datePattern value="yyyyMMdd" />
 		<maxSizeRollBackups value="32" />
 		<preserveLogFileNameExtension value="true" />
 		<layout type="log4net.Layout.PatternLayout">
-			<conversionPattern value="%date \[%thread\] %-5level %logger.%method - %message%newline" />
+			<conversionPattern value="%date [%thread] %-5level %logger.%method - %message%newline" />
 		</layout>
 	</appender>
 
@@ -71,7 +71,7 @@ Now, the good stuff:
 		<file type="log4net.Util.PatternString" value="Logs\~YourNameHere-permanent-record.log" />
 		<appendToFile value="true" />
 		<layout type="log4net.Layout.PatternLayout">
-			<conversionPattern value="%date \[%thread\] %-5level %logger.%method - %message%newline" />
+			<conversionPattern value="%date [%thread] %-5level %logger.%method - %message%newline" />
 		</layout>
 		<!-- ignore logs to this logger/class -->
 		<filter type="log4net.Filter.LoggerMatchFilter">
