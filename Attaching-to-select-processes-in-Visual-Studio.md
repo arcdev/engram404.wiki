@@ -29,7 +29,7 @@ Assigning different users definitely makes life easy, but it means configuring a
 You can see that, while VS can tell you the process owner, you'll still have to navigate to the process, then select the correct one by owner.  
 ![image](https://user-images.githubusercontent.com/7281420/158065501-d0435f93-f124-44d0-b8b7-ec7bb1552385.png)
 
-(side note: There's a bit of fun with Visual Studio attaching to a process owned by another user. Check out [How To Disable the Attach Security Warning dialog in Visual Studio](https://engram404.net/2016/10/07/how-to-disable-the-attach-security-warning-dialog-in-visual-studio/).)
+(side note: There's a bit of fun with Visual Studio attaching to a process owned by another user. Check out [How To Disable the Attach Security Warning dialog in Visual Studio](How-To-Disable-the-Attach-Security-Warning-dialog-in-Visual-Studio).)
 
 ### The original solution
 

@@ -9,7 +9,7 @@ If you'd like to start with directory template and config file, you can download
 Detailed Steps
 --------------
 
-If you want the background, check out [Part 1](https://engram404.net/2016/06/26/certificates-for-development-and-testing/).
+If you want the background, check out [Part 1](Certificates-for-development-and-testing-–-Part-1-(Background)).
 
 I assume you're here because you want the steps to create your own certificates (for non-production use).
 

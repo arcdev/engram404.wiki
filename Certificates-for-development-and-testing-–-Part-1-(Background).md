@@ -1,7 +1,7 @@
 
 originally posted 2016-06-26 at https://engram404.net/certificates-for-development-and-testing/
 
-(feel free to skip to [Part 2 – HOWTO](https://engram404.net/2016/07/13/certificates-for-development-and-testing-part-2-howto/))
+(feel free to skip to [Part 2 – HOWTO](Certificates-for-development-and-testing-–-Part-2-(HOWTO))
 
 –
 
