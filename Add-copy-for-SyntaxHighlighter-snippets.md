@@ -1,4 +1,3 @@
-# Add copy for SyntaxHighlighter snippets
 originally posted 2016-04-28 at https://engram404.net/add-copy-for-syntaxhighlighter-snippets/
 
 Skip to [the code](#the-code), or continue reading the story…
