@@ -15,7 +15,9 @@ Download a file on a current version of Windows and, inevitably, it will be bloc
 For many file types this “block” doesn’t really matter, but for others it can either trigger the User Account Control prompt (for files like EXE) or might not even let the file work (for files like CHM, (compiled help html files)).
 
 You can check to see if a file is blocked by looking at the file properties. In which case, you’ll see something like this:  
+
 ![image](https://user-images.githubusercontent.com/7281420/158066770-b01ebbd0-ad3b-42d6-b348-817ecec35a12.png)
+
 Normally, we just check the **Unblock** box, click **OK** and move on. But I wanted to know if (and how) this could be done programmatically.
 
 To the bat cave Google!
@@ -67,7 +69,7 @@ Conveniently, I found [this nice little write-up](https://blogs.technet.microsof
 A quick summary:  
 List all of the streams and their sizes:
 ```powershell
-Get-Item -Path D:\\temp\\down\\sample.exe -Stream \* | Select Stream, Length
+Get-Item -Path D:\temp\down\sample.exe -Stream * | Select Stream, Length
 
 Stream           Length
 ------           ------
@@ -76,13 +78,13 @@ Zone.Identifier      26
 ```
 Print the contents of an ADS:
 ```powershell
-Get-Content -Path D:\\temp\\down\\sample.exe -Stream Zone.Identifier
-\[ZoneTransfer\]
+Get-Content -Path D:\temp\down\sample.exe -Stream Zone.Identifier
+[ZoneTransfer]
 ZoneId=3
 ```
 Set the content of an ADS:
 ```powershell
-Set-Content -Path D:\\temp\\down\\sample.exe -Stream Zone.Identifier -Value "\[ZoneTransfer\]\`r\`nZoneId=2"
+Set-Content -Path D:\temp\down\sample.exe -Stream Zone.Identifier -Value "[ZoneTransfer]`r`nZoneId=2"
 ```
 Now, back to our regularly scheduled program…
 ---------------------------------------------
@@ -97,7 +99,7 @@ static extern bool DeleteFile(string lpFileName);
 
 static void Main(string[] args)
 {
-    var success = DeleteFile(@"d:tempdownsample.exe:Zone.Identifier");
+    var success = DeleteFile(@"d:\temp\down\sample.exe:Zone.Identifier");
 }
 ```
 And this works swimmingly. But I can’t help feeling “dirty.” We’re using an implementation detail which _could_ be changed in the future. Is there a supported way?
@@ -114,21 +116,22 @@ The documentation states that it’s defined in urlmon.h. (I always have the har
 
 How I went from:
 ```c
-MIDL\_INTERFACE("cd45f185-1b21-48e2-967b-ead743a8914e")
+MIDL_INTERFACE("cd45f185-1b21-48e2-967b-ead743a8914e")
 IZoneIdentifier : public IUnknown
 {
 public:
 virtual HRESULT STDMETHODCALLTYPE GetId(
-/\* \[out\] \*/ \_\_RPC\_\_out DWORD \*pdwZone) = 0;
+/* [out] */ __RPC__out DWORD *pdwZone) = 0;
 
 virtual HRESULT STDMETHODCALLTYPE SetId(
-/\* \[in\] \*/ DWORD dwZone) = 0;
+/* [in] */ DWORD dwZone) = 0;
 
 virtual HRESULT STDMETHODCALLTYPE Remove( void) = 0;
 
 };
 ```
 to this:
+
 ```cs
 [ComImport]
 [Guid("cd45f185-1b21-48e2-967b-ead743a8914e")]
@@ -140,6 +143,7 @@ public interface IZoneIdentifier //: IUnknown
 	int Remove();
 }
 ```
+
 is an entirely different (set of) topic(s) – but it’s probably fairly straightforward if you know/remember any C++.
 
 If you noticed in the `IZoneIdentifier`, there’s a method called Remove that looks like promising.  
@@ -154,7 +158,7 @@ First, let’s tell .NET how to find the `PersistentZoneIdentifier` object:
 public class PersistentZoneIdentifier //: IZoneIdentifier, IPersistFile
 {
 }
-
+```
 Next, let’s start using it:
 ```cs
 // need to cast because we can't directly implement the interface in C# code
