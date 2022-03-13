@@ -107,7 +107,7 @@ We're going to create a Certificate Signing Request (CSR) – for each server we
 *   _(optional)_ look for the `req_distinguished_name` section (around line 125) and edit the defaults according to your choices
 
 *   look for the `alt_names` section (at the end of the file) and update the DNS names and IP addresses  
-    See [this](https://www.openssl.org/docs/manmaster/apps/x509v3_config.html#Subject-Alternative-Name) for more detail, but the short version is this: each name your server is known by should be listed here. You can authenticate an entire domain with a wildcard (e.g. \*.engram404.net). You can list as many IP addresses (either v4 or v6) as you like, though IP does _not_ support wildcards.
+    See [this](https://www.openssl.org/docs/manmaster/apps/x509v3_config.html#Subject-Alternative-Name) for more detail, but the short version is this: each name your server is known by should be listed here. You can authenticate an entire domain with a wildcard (e.g. *.engram404.net). You can list as many IP addresses (either v4 or v6) as you like, though IP does _not_ support wildcards.
 
 Back to the command prompt…
 
@@ -198,7 +198,7 @@ Certificate Request:
             X509v3 Extended Key Usage:
                 TLS Web Server Authentication
             X509v3 Subject Alternative Name:
-                DNS:klaatu, DNS:barada, DNS:nikto.arcticdev.com, DNS:\*.engram404.net, DNS:localhost, IP Address:192.168.1.198, IP Address:127.0.0.1
+                DNS:klaatu, DNS:barada, DNS:nikto.arcticdev.com, DNS:*.engram404.net, DNS:localhost, IP Address:192.168.1.198, IP Address:127.0.0.1
     Signature Algorithm: sha256WithRSAEncryption
          5b:5d:0d:75:3f:ff:5c:df:fc:6c:f5:31:ab:82:68:d8:37:d1:
          e4:f8:5b:3d:47:b9:10:5f:22:f0:3e:1c:2d:fa:83:e7:50:ee:
@@ -271,7 +271,7 @@ Certificate Details:
             X509v3 Extended Key Usage:
                 TLS Web Server Authentication
             X509v3 Subject Alternative Name:
-                DNS:klaatu, DNS:barada, DNS:nikto.kaelish.org, DNS:\*.lakehouse.com, DNS:localhost, IP Address:192.168.1.198, IP Address:127.0.0.1
+                DNS:klaatu, DNS:barada, DNS:nikto.kaelish.org, DNS:*.lakehouse.com, DNS:localhost, IP Address:192.168.1.198, IP Address:127.0.0.1
 Certificate is to be certified until Jul 10 13:45:29 2026 GMT (3649 days)
 
 Write out database with 1 new entries
