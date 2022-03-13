@@ -17,6 +17,7 @@ Nothing super-fancy and it only collects the most basic information:
 *   `Publisher`
 *   `Path` (the registry key path)
 
+```powershell
 cls
 $paths = (
     'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall',
@@ -58,5 +59,5 @@ Write-Host "wrote to $outfile"
 
 # use this to automatically copy the saved file to the clipboard
 #$outfile | clip
-
+```
 P.S. Here’s [another way](https://blogs.technet.microsoft.com/heyscriptingguy/2011/11/13/use-powershell-to-quickly-find-installed-software/) to approach it.
