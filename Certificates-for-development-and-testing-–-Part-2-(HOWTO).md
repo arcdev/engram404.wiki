@@ -335,15 +335,16 @@ as the client organization
 --------------------------
 
 11.  edit the openssl.cnf file:
-    1.  `req_distinguished_name` – edit as desired
-    2.  `alt_names` – update/add/remove as desired
+
+* `req_distinguished_name` – edit as desired
+* `alt_names` – update/add/remove as desired
 12.  generate a private key and certificate signing request (CSR) for the server (example server name is **klaatu**)
     
-    `openssl req -new -out ./certs/requests/klaatu.csr -keyout ./certs/private/klaatu.key -newkey rsa:4096 -passout pass:test1234`
+`openssl req -new -out ./certs/requests/klaatu.csr -keyout ./certs/private/klaatu.key -newkey rsa:4096 -passout pass:test1234
     
 13.  _(optional)_ print the details of the request
-    
-    `openssl req -text -noout -in ./certs/requests/klaatu.csr`
+
+`openssl req -text -noout -in ./certs/requests/klaatu.csr`
     
 
 as the Certificate Authority
@@ -351,7 +352,7 @@ as the Certificate Authority
 
 15.  sign the CSR with the CA private key (produces 2 copies of the output certificate)
     
-    `openssl ca -cert ./certs/ca/lake-house-root-CA.pem -keyfile ./certs/private/lake-house-root-CA.key -in ./certs/requests/klaatu.csr -out ./certs/newcerts/klaatu.crt -batch -create\_serial`
+`openssl ca -cert ./certs/ca/lake-house-root-CA.pem -keyfile ./certs/private/lake-house-root-CA.key -in ./certs/requests/klaatu.csr -out ./certs/newcerts/klaatu.crt -batch -create\_serial`
     
 
 as the client organization
@@ -359,7 +360,7 @@ as the client organization
 
 17.  generate a combined certificate + client private key (to a PFX file) for IIS
     
-    `openssl pkcs12 -export -out ./certs/newcerts/klaatu-pk.pfx -inkey ./certs/private/klaatu.key -in ./certs/newcerts/klaatu.crt -passin pass:test1234 -passout pass:test1234`
+`openssl pkcs12 -export -out ./certs/newcerts/klaatu-pk.pfx -inkey ./certs/private/klaatu.key -in ./certs/newcerts/klaatu.crt -passin pass:test1234 -passout pass:test1234`
     
 18.  import the PFX cert into Windows Certs, Local Machine, Web Hosting (or Personal);  
     mark the private key as exportable
