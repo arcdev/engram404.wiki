@@ -2,7 +2,7 @@ originally posted 2016-07-13 at https://engram404.net/certificates-for-developme
 
 Feel free to skip to the [Summary](#summary) at the end.
 
-If you’d like to start with directory template and config file, you can download it from [certs](https://engram404.net/wp-content/uploads/2016/07/certs.zip) and unzip it to c:\\tools\\openssl\\certs\\. (It also contains a web.config for IIS to serve PEM files; plus a README.txt with a similar summary to what’s below.)
+If you’d like to start with directory template and config file, you can download it from [certs](https://engram404.net/wp-content/uploads/2016/07/certs.zip) and unzip it to `c:\tools\openssl\certs\`. (It also contains a web.config for IIS to serve PEM files; plus a README.txt with a similar summary to what’s below.)
 
  
 
@@ -18,49 +18,33 @@ I’m too lazy to build the binaries myself, so I picked mine from [https://indy
 
 I’ll be using the following:
 
+```
 CA (Certificate Authority)
-
-Lake House
-
+    Lake House
 Server name
-
-klaatu
-
+    klaatu
 Alternate server name
-
-barada
-
+    barada
 Main domain
-
-engram404.net
-
+    engram404.net
 Alternate server + domain
-
-nikto.arcticdev.com
-
+    nikto.arcticdev.com
 Alternate server name
-
-localhost
-
+    localhost
 IP Address #1
-
-192.168.1.198
-
+    192.168.1.198
 IP Address #2
-
-127.0.0.1
-
+    127.0.0.1
 password
-
-test1234
-
-I’m assuming you can unzip the archive. I put mine at c:\\tools\\openssl so all of my paths will be based on that.  
-Open a command prompt (best to **Run as Administrator**) and navigate to that directory (cd c:\\tools\\openssl)
+    test1234
+```
+I’m assuming you can unzip the archive. I put mine at `c:\tools\openssl` so all of my paths will be based on that.  
+Open a command prompt (best to **Run as Administrator**) and navigate to that directory (cd `c:\tools\openssl`)
 
 OpenSSL stores a lot of information in a configuration file. You can either specify the configuration file on the command-line for each command, or we can simply set an environment variable. We’ll do the latter.  
-SET OPENSSL\_CONF=.\\certs\\config\\openssl.cnf
+`SET OPENSSL\_CONF=.\certs\config\openssl.cnf`
 
-c:\\tools\\openssl>SET OPENSSL\_CONF=.\\certs\\config\\openssl.cnf
+`c:\tools\openssl>SET OPENSSL\_CONF=.\certs\config\openssl.cnf`
 
 ### Now, we’re going to pretend to be the CA (Certificate Authority).
 
@@ -68,9 +52,10 @@ c:\\tools\\openssl>SET OPENSSL\_CONF=.\\certs\\config\\openssl.cnf
 
 *   Generate a private key (I’m calling my CA ‘Lake House’ just for grins.)
 
-openssl genrsa -out ./certs/private/lake-house-root-CA.key 4096
+`openssl genrsa -out ./certs/private/lake-house-root-CA.key 4096`
 
-C:\\tools\\openssl>openssl genrsa -out ./certs/private/lake-house-root-CA.key 4096
+```
+C:\tools\openssl>openssl genrsa -out ./certs/private/lake-house-root-CA.key 4096
 Generating RSA private key, 4096 bit long modulus
 ..........++
 ............................................................................................................++
@@ -80,7 +65,7 @@ e is 65537 (0x10001)
 
 openssl req -x509 -new -nodes -key ./certs/private/lake-house-root-CA.key -days 3650 -out ./certs/ca/lake-house-root-CA.pem
 
-C:\\tools\\openssl>openssl req -x509 -new -nodes -key ./certs/private/lake-house-root-CA.key -days 3650 -out ./certs/ca/lake-house-root-CA.pem
+C:\tools\openssl>openssl req -x509 -new -nodes -key ./certs/private/lake-house-root-CA.key -days 3650 -out ./certs/ca/lake-house-root-CA.pem
 You are about to be asked to enter information that will be incorporated
 into your certificate request.
 What you are about to enter is what is called a Distinguished Name or a DN.
@@ -88,22 +73,24 @@ There are quite a few fields but you can leave some blank
 For some fields there will be a default value,
 If you enter '.', the field will be left blank.
 -----
-Country Name (2 letter code) \[US\]:
-State or Province Name (full name) \[Ohio\]:
-Locality Name (eg, city) \[Columbus\]:
-Organization Name (eg, company) \[Lake House\]:
-Organizational Unit Name (eg, section) \[IT\]:
-Common Name (e.g. for CA enter a company name like Lake House; for request enter a server name) \[\]:Lake House CA
-
+Country Name (2 letter code) [US]:
+State or Province Name (full name) [Ohio]:
+Locality Name (eg, city) [Columbus]:
+Organization Name (eg, company) [Lake House]:
+Organizational Unit Name (eg, section) [IT]:
+Common Name (e.g. for CA enter a company name like Lake House; for request enter a server name) []:Lake House CA
+```
 You’ll be asked for a bunch questions, just answer them with whatever makes sense. (These don’t really matter much.)  
 I do, however, recommend that the **Common Name** end in ‘CA’. This will be easier to keep track of which certificate is which later on.
 
 *   _(optional)_Combine the CA private and public keys
 
 (this isn’t really necessary, but give you a nice way to combine them and store them in the Windows Certificate store, if you like)  
-openssl pkcs12 -export -out ./certs/ca/lake-house-root-CA-combined.pfx -inkey ./certs/private/lake-house-root-CA.key -in ./certs/ca/lake-house-root-CA.pem -passin pass:test1234 -passout pass:test1234
+`openssl pkcs12 -export -out ./certs/ca/lake-house-root-CA-combined.pfx -inkey ./certs/private/lake-house-root-CA.key -in ./certs/ca/lake-house-root-CA.pem -passin pass:test1234 -passout pass:test1234`
 
-c:\\tools\\openssl>openssl pkcs12 -export -out ./certs/ca/lake-house-root-CA-combined.pfx -inkey ./certs/private/lake-house-root-CA.key -in ./certs/ca/lake-house-root-CA.pem -passin pass:test1234 -passout pass:test1234
+```
+c:\tools\openssl>openssl pkcs12 -export -out ./certs/ca/lake-house-root-CA-combined.pfx -inkey ./certs/private/lake-house-root-CA.key -in ./certs/ca/lake-house-root-CA.pem -passin pass:test1234 -passout pass:test1234
+```
 
 Now that we have a CA public key, we’ll want to install that on whatever devices need to trust the servers we have.  
 For Windows, you’ll put that certificate in the **Trusted Root Certification Authorities** store.  
@@ -117,18 +104,19 @@ We’re going to create a Certificate Signing Request (CSR) – for each server 
 
 *   open up the **openssl.cnf**
 
-*   _(optional)_ look for the req\_distinguished\_name section (around line 125) and edit the defaults according to your choices
+*   _(optional)_ look for the `req_distinguished_name` section (around line 125) and edit the defaults according to your choices
 
-*   look for the alt\_names section (at the end of the file) and update the DNS names and IP addresses  
+*   look for the `alt_names` section (at the end of the file) and update the DNS names and IP addresses  
     See [this](https://www.openssl.org/docs/manmaster/apps/x509v3_config.html#Subject-Alternative-Name) for more detail, but the short version is this: each name your server is known by should be listed here. You can authenticate an entire domain with a wildcard (e.g. \*.engram404.net). You can list as many IP addresses (either v4 or v6) as you like, though IP does _not_ support wildcards.
 
 Back to the command prompt…
 
-*   generate a private key and CSR for our server named ‘kaatu’ (which in my example is known by other names as well- see the config.cnf file alt\_names
+*   generate a private key and CSR for our server named ‘kaatu’ (which in my example is known by other names as well- see the config.cnf file `alt_names`
 
-openssl req -new -out ./certs/requests/klaatu.csr -keyout ./certs/private/klaatu.key -newkey rsa:4096 -passout pass:test1234
+`openssl req -new -out ./certs/requests/klaatu.csr -keyout ./certs/private/klaatu.key -newkey rsa:4096 -passout pass:test1234`
 
-C:\\tools\\openssl>openssl req -new -out ./certs/requests/klaatu.csr -keyout ./certs/private/klaatu.key -newkey rsa:4096 -passout pass:test1234
+```
+C:\tools\openssl>openssl req -new -out ./certs/requests/klaatu.csr -keyout ./certs/private/klaatu.key -newkey rsa:4096 -passout pass:test1234
 Generating a 4096 bit RSA private key
 ....................................................................................................++
 ........................++
@@ -147,14 +135,16 @@ Locality Name (eg, city) \[Columbus\]:
 Organization Name (eg, company) \[Lake House\]:
 Organizational Unit Name (eg, section) \[IT\]:
 Common Name (e.g. for CA enter a company name like Lake House; for request enter a server name) \[\]:klaatu
+```
 
 (Note: if you were a real organization requesting certificates, you might choose to generate a single private key for the organization and individual CSRs for the each server. We’ll just combine the two since there’s no harm either way.)
 
 *   _(optional)_ print out the details of the request – especially, if you want to see all of the subjectAltName entries
 
-openssl req -text -noout -in ./certs/requests/klaatu.csr
+`openssl req -text -noout -in ./certs/requests/klaatu.csr`
 
-C:\\tools\\openssl>openssl req -text -noout -in ./certs/requests/klaatu.csr
+```
+C:\tools\openssl>openssl req -text -noout -in ./certs/requests/klaatu.csr
 Certificate Request:
     Data:
         Version: 0 (0x0)
@@ -239,6 +229,7 @@ Certificate Request:
          15:7b:55:4b:7c:4d:6a:2f:90:0b:4e:1e:4d:85:11:40:aa:f8:
          69:a5:1e:0d:6d:bb:d1:6a:7d:04:3b:21:9a:53:be:b9:6a:93:
          bf:a4:1b:4c:5a:1d:4a:68
+```
 
 In the real world, we’d send this CSR off to a CA to sign for us.
 
@@ -246,9 +237,10 @@ In the real world, we’d send this CSR off to a CA to sign for us.
 
 *   sign the CSR with our CA cert & private key
 
-openssl ca -cert ./certs/ca/lake-house-root-CA.pem -keyfile ./certs/private/lake-house-root-CA.key -in ./certs/requests/klaatu.csr -out ./certs/newcerts/klaatu.crt -batch -create\_serial
+`openssl ca -cert ./certs/ca/lake-house-root-CA.pem -keyfile ./certs/private/lake-house-root-CA.key -in ./certs/requests/klaatu.csr -out ./certs/newcerts/klaatu.crt -batch -create\_serial`
 
-C:\\tools\\openssl>openssl ca -cert ./certs/ca/lake-house-root-CA.pem -keyfile ./certs/private/lake-house-root-CA.key -in ./certs/requests/klaatu.csr -out ./certs/newcerts/klaatu.crt -batch -create\_serial
+```
+C:\tools\openssl>openssl ca -cert ./certs/ca/lake-house-root-CA.pem -keyfile ./certs/private/lake-house-root-CA.key -in ./certs/requests/klaatu.csr -out ./certs/newcerts/klaatu.crt -batch -create\_serial
 Using configuration from .\\certs\\config\\openssl.cnf
 Check that the request matches the signature
 Signature ok
@@ -284,14 +276,17 @@ Certificate is to be certified until Jul 10 13:45:29 2026 GMT (3649 days)
 
 Write out database with 1 new entries
 Data Base Updated
+```
 
 ### (back at the client)
 
 *   combine the organization/server private key with the signed certificate – for Windows and IIS
 
-openssl pkcs12 -export -out ./certs/newcerts/klaatu-pk.pfx -inkey ./certs/private/klaatu.key -in ./certs/newcerts/klaatu.crt -passin pass:test1234 -passout pass:test1234
+`openssl pkcs12 -export -out ./certs/newcerts/klaatu-pk.pfx -inkey ./certs/private/klaatu.key -in ./certs/newcerts/klaatu.crt -passin pass:test1234 -passout pass:test1234`
 
-C:\\tools\\openssl>openssl pkcs12 -export -out ./certs/newcerts/klaatu-pk.pfx -inkey ./certs/private/klaatu.key -in ./certs/newcerts/klaatu.crt -passin pass:test1234 -passout pass:test1234
+```
+C:\tools\openssl>openssl pkcs12 -export -out ./certs/newcerts/klaatu-pk.pfx -inkey ./certs/private/klaatu.key -in ./certs/newcerts/klaatu.crt -passin pass:test1234 -passout pass:test1234
+```
 
 Import the PFX certificate into the Windows Certificate Store in Web Hosting (or Personal, if you’re using a version of Windows/IIS without the Web Hosting store). I recommend marking the private key as exportable.  
 (Note: do _not_ import the CRT file as it doesn’t have a private key and won’t work.  
@@ -307,31 +302,31 @@ Summary
 Let’s summarize all of that:
 
 1.  get OpenSSL (e.g. [link](https://indy.fulgan.com/SSL/))  
-    unzip it to c:\\tools\\openssl\\
+    unzip it to `c:\tools\openssl\`
 2.  open a command prompt (Run as Administrator)  
     navigate to
     
-    cd \\tools\\openssl
-    
+    `cd \tools\openssl`
+   
 
 as the Certificate Authority
 ----------------------------
 
 4.  set the configuration file environment variable
     
-    SET OPENSSL\_CONF=.\\certs\\config\\openssl.cnf
+    `SET OPENSSL\_CONF=.\\certs\\config\\openssl.cnf`
     
 5.  generate a CA private key (example CA is named **Lake House**
     
-    openssl genrsa -out ./certs/private/lake-house-root-CA.key 4096
+    `openssl genrsa -out ./certs/private/lake-house-root-CA.key 4096`
     
 6.  generate a CA (public)certificate
     
-    openssl req -x509 -new -nodes -key ./certs/private/lake-house-root-CA.key -days 3650 -out ./certs/ca/lake-house-root-CA.pem
+    `openssl req -x509 -new -nodes -key ./certs/private/lake-house-root-CA.key -days 3650 -out ./certs/ca/lake-house-root-CA.pem`
     
 7.  _(optional)_ combine the CA private key & public certificate for Windows
     
-    openssl pkcs12 -export -out ./certs/ca/lake-house-root-CA-combined.pfx -inkey ./certs/private/lake-house-root-CA.key -in ./certs/ca/lake-house-root-CA.pem -passin pass:test1234 -passout pass:test1234
+    `openssl pkcs12 -export -out ./certs/ca/lake-house-root-CA-combined.pfx -inkey ./certs/private/lake-house-root-CA.key -in ./certs/ca/lake-house-root-CA.pem -passin pass:test1234 -passout pass:test1234`
     
 8.  install the public CA certificate (PEM) on any device that needs to trust the server certificates we’re about to create
 9.  _(optional)_ make a copy of the PEM certificate and change the extension to CRT – Android installs a CRT more easily
@@ -340,15 +335,15 @@ as the client organization
 --------------------------
 
 11.  edit the openssl.cnf file:
-    1.  req\_distinguished\_name – edit as desired
-    2.  alt\_names – update/add/remove as desired
+    1.  `req_distinguished_name` – edit as desired
+    2.  `alt_names` – update/add/remove as desired
 12.  generate a private key and certificate signing request (CSR) for the server (example server name is **klaatu**)
     
-    openssl req -new -out ./certs/requests/klaatu.csr -keyout ./certs/private/klaatu.key -newkey rsa:4096 -passout pass:test1234
+    `openssl req -new -out ./certs/requests/klaatu.csr -keyout ./certs/private/klaatu.key -newkey rsa:4096 -passout pass:test1234`
     
 13.  _(optional)_ print the details of the request
     
-    openssl req -text -noout -in ./certs/requests/klaatu.csr
+    `openssl req -text -noout -in ./certs/requests/klaatu.csr`
     
 
 as the Certificate Authority
@@ -356,7 +351,7 @@ as the Certificate Authority
 
 15.  sign the CSR with the CA private key (produces 2 copies of the output certificate)
     
-    openssl ca -cert ./certs/ca/lake-house-root-CA.pem -keyfile ./certs/private/lake-house-root-CA.key -in ./certs/requests/klaatu.csr -out ./certs/newcerts/klaatu.crt -batch -create\_serial
+    `openssl ca -cert ./certs/ca/lake-house-root-CA.pem -keyfile ./certs/private/lake-house-root-CA.key -in ./certs/requests/klaatu.csr -out ./certs/newcerts/klaatu.crt -batch -create\_serial`
     
 
 as the client organization
@@ -364,7 +359,7 @@ as the client organization
 
 17.  generate a combined certificate + client private key (to a PFX file) for IIS
     
-    openssl pkcs12 -export -out ./certs/newcerts/klaatu-pk.pfx -inkey ./certs/private/klaatu.key -in ./certs/newcerts/klaatu.crt -passin pass:test1234 -passout pass:test1234
+    `openssl pkcs12 -export -out ./certs/newcerts/klaatu-pk.pfx -inkey ./certs/private/klaatu.key -in ./certs/newcerts/klaatu.crt -passin pass:test1234 -passout pass:test1234`
     
 18.  import the PFX cert into Windows Certs, Local Machine, Web Hosting (or Personal);  
     mark the private key as exportable
