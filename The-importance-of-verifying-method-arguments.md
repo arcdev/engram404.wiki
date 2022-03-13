@@ -12,6 +12,7 @@ Here are the business & API requirements:
 
 Let’s create a couple interfaces:
 
+```cs
 public interface IDayChecker
 {
 	bool IsItPayday(int dateNumber);
@@ -21,9 +22,10 @@ public interface IPayroll
 {
 	bool DoIGetPaid(int dateNumber);
 }
-
+```
 Now let’s implement them:
 
+```cs
 public class DayChecker : IDayChecker
 {
 	// we get paid on the 15th of each month
@@ -51,12 +53,14 @@ public class Payroll : IPayroll
 		return false;
 	}
 }
-
+```
 Next, let’s write a test method – assuming today is the 1st.  
 (Note: for this purposes of this article, I’m using [MSUnit](https://msdn.microsoft.com/en-us/library/ms243147(v=vs.90).aspx) and [Moq](https://github.com/moq/moq4)).
 
-\[TestMethod\]
-public void DoIGetPaid\_on\_the\_1st()
+
+```cs
+[TestMethod]
+public void DoIGetPaid_on_the_1st()
 {
 	const int dateNumber = 1;
 
@@ -68,14 +72,15 @@ public void DoIGetPaid\_on\_the\_1st()
 
 	Assert.IsFalse(actual);
 }
-
+```
 Simple – and it works.  
 Notice that on line 7 we’re using the “right” dateNumber that the call should return false.
 
 Ok. Let’s write a test for the 15th.
 
-\[TestMethod\]
-public void DoIGetPaid\_on\_the\_15th()
+```cs
+[TestMethod]
+public void DoIGetPaid_on_the_15th()
 {
 	const int dateNumber = 15;
 
@@ -87,14 +92,15 @@ public void DoIGetPaid\_on\_the\_15th()
 
 	Assert.IsFalse(actual);
 }
-
+```
 And…surprise, surprise. This works, too.  
 Great! This means we have unit tests! And, if you check the coverage metrics, you’ll see that it’s fully covered. Sweet – no bugs, right?  
 Let’s test it out in the “real world.”
 
 I’m going to throw another test together to truly exercise all 31 possible days:
 
-\[TestMethod\]
+```cs
+[TestMethod]
 public void RealExecution()
 {
 	var payrollInstance = new Payroll(new DayChecker());
@@ -104,9 +110,9 @@ public void RealExecution()
 		Debug.WriteLine($"payrollInstance.DoIGetPaid({i:00}); // returns {result}");
 	}
 }
-
+```
 Here’s the output:
-
+```
 payrollInstance.DoIGetPaid(01); // returns False
 payrollInstance.DoIGetPaid(02); // returns False
 ...
@@ -114,14 +120,16 @@ payrollInstance.DoIGetPaid(14); // returns False
 payrollInstance.DoIGetPaid(15); // returns False
 payrollInstance.DoIGetPaid(16); // returns False
 ...
-
+```
 Wha!? While you employer probably loves this new code, we don’t – because _we’re never getting paid!_
 
 Sanity check. Something can’t possibly be right. If nothing else, we’ve failed the first business requirement.
 
 If you read the implementation of DoIGetPaid closely, then you noticed this line (that’s line 21 in the second code block above):
 
+```cs
 if (\_dayChecker.IsItPayday(1))
+```
 
 It always passes in 1.
 
@@ -132,8 +140,9 @@ I’m sure you’ve already guessed that we _needed_ to verify the arguments. (T
 Let’s rewrite our test for the 15th – since that’s the one that’s failing.  
 This time, let’s use a strict mock. (See line 7)
 
-\[TestMethod\]
-public void DoIGetPaid\_on\_the\_15th\_strict()
+```cs
+[TestMethod]
+public void DoIGetPaid_on_the_15th_strict()
 {
 	const int dateNumber = 15;
 
@@ -147,15 +156,17 @@ public void DoIGetPaid\_on\_the\_15th\_strict()
 
 	Assert.IsFalse(actual);
 }
-
+```
 When running this test, we get:
 
+```cs
 Moq.MockException: IDayChecker.IsItPayday(1) invocation failed with mock behavior Strict.
-
-Ah-ha! There’s our bug! We’re always passing 1 into IsItPayday.  
+```
+Ah-ha! There’s our bug! We’re always passing 1 into `IsItPayday`.
 Let’s fix that to so the test passes.  
 (By the way, does that sound to anyone like Test-Driven Development? Find a bug; write a unit test to prove the bug exists; fix the bug; re-run the unit test and show the bug is fixed.)
 
+```cs
 public bool DoIGetPaid(int dateNumber)
 {
 	if (\_dayChecker.IsItPayday(dateNumber))
@@ -164,10 +175,10 @@ public bool DoIGetPaid(int dateNumber)
 	}
 	return false;
 }
-
+```
 We re-run our tests, and… success! They all pass!  
 Let’s double-check our “real world” execution, too:
-
+```
 payrollInstance.DoIGetPaid(01); // returns False
 payrollInstance.DoIGetPaid(02); // returns False
 ...
@@ -175,7 +186,7 @@ payrollInstance.DoIGetPaid(14); // returns False
 payrollInstance.DoIGetPaid(15); // returns True
 payrollInstance.DoIGetPaid(16); // returns False
 ...
-
+```
 Whew – _now_ we’re getting paid!  
 And that’s how it should be.
 
@@ -190,8 +201,9 @@ Sure, this was a contrived example, but the principle holds.
 This is worth covering briefly.  
 We _could_ have changed our unit test to do a verify at the end of the test like so (see line 13):
 
-\[TestMethod\]
-public void DoIGetPaid\_on\_the\_15th\_verify()
+```cs
+[TestMethod]
+public void DoIGetPaid_on_the_15th_verify()
 {
 	const int dateNumber = 15;
 
@@ -204,19 +216,21 @@ public void DoIGetPaid\_on\_the\_15th\_verify()
 	Assert.IsFalse(actual);
 	mockDayChecker.VerifyAll();
 }
-
+```
 This is perfectly functional, but notice the error message:
 
+```cs
 Moq.MockVerificationException: The following setups were not matched:
 IDayChecker dayChecker => dayChecker.IsItPayday(15)
-
+```
 It tells us what we _expected_ to happen, but not what _actually_ happened.  
 I know what I expected because it’s right there in the unit test. What I don’t know is what actually happened. This is what’s going to help me work out what’s broken.
 
 Ok, you say, but I can swap in a specific verify statement like this (see line 13):
 
-\[TestMethod\]
-public void DoIGetPaid\_on\_the\_15th\_verify()
+```cs
+[TestMethod]
+public void DoIGetPaid_on_the_15th_verify()
 {
 	const int dateNumber = 15;
 
@@ -229,9 +243,10 @@ public void DoIGetPaid\_on\_the\_15th\_verify()
 	Assert.IsFalse(actual);
 	mockDayChecker.Verify(dayChecker => dayChecker.IsItPayday(dateNumber));
 }
-
+```
 And see this error message which tells me everything:
 
+```
 Moq.MockException: 
 Expected invocation on the mock at least once, but was never performed: dayChecker => dayChecker.IsItPayday(15)
 
@@ -240,7 +255,7 @@ dayChecker => dayChecker.IsItPayday(15), Times.Never
 
 Performed invocations:
 IDayChecker.IsItPayday(1)
-
+```
 This is definitely good, but it requires 2 things:
 
 1.  you must never forget to to verify every expectation/setup
