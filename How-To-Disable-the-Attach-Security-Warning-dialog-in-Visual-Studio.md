@@ -14,7 +14,7 @@ Fortunately, there's already an MSDN article on it [here](https://msdn.microsoft
 
 #### For those too lazy to go to the MSDN article, or read through it, just add this to your registry and restart VS. (Note: this is for VS2015)
 ```
-HKEY\_CURRENT\_USER\SOFTWARE\Microsoft\VisualStudio\14.0\Debugger  
+HKEY_CURRENT_USER\SOFTWARE\Microsoft\VisualStudio\14.0\Debugger  
 keyname = DisableAttachSecurityWarning  
 type = DWORD  
 value = 1

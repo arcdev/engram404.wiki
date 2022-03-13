@@ -30,11 +30,11 @@ I managed to make my form transparent, but then lost the mouse movements events.
 
 It's worth noting that only a couple Windows Hook messages can be captured in managed code \[[MSDN](https://support.microsoft.com/en-us/kb/318804)\]
 
-> Except for the WH\_KEYBOARD\_LL low-level hook and the WH\_MOUSE\_LL low-level hook, you cannot implement global hooks in the Microsoft .NET Framework. To install a global hook, a hook must have a native DLL export to inject itself in another process that requires a valid, consistent function to call into. This behavior requires a DLL export. The .NET Framework does not support DLL exports. Managed code has no concept of a consistent value for a function pointer because these function pointers are proxies that are built dynamically.
+> Except for the WH_KEYBOARD_LL low-level hook and the WH_MOUSE_LL low-level hook, you cannot implement global hooks in the Microsoft .NET Framework. To install a global hook, a hook must have a native DLL export to inject itself in another process that requires a valid, consistent function to call into. This behavior requires a DLL export. The .NET Framework does not support DLL exports. Managed code has no concept of a consistent value for a function pointer because these function pointers are proxies that are built dynamically.
 > 
 > Low-level hook procedures are called on the thread that installed the hook. Low-level hooks do not require that the hook procedure be implemented in a DLL.
 
-That's fine because I could work with WH\_MOUSE\_LL.
+That's fine because I could work with WH_MOUSE_LL.
 
 (BTW – this stuff was a throwback for me.  I used to play with this back in the early 2000's using VB6.  I remember having a big, weighty tome of a reference all on the Win32 APIs that I picked up at Half Price Books.  Kinda made me shudder, but… onward and upward!)
 
@@ -48,7 +48,7 @@ Every time the mouse moved, I called [Form.Invalidate](https://msdn.microsoft.co
 
 So, I figured that I'd go look at what the AHK script was doing.  After a lot of digging through the script, pulling the AHK [source](https://github.com/Lexikos/AutoHotkey_L), and trying to remember how to read C++, I realized what they were doing.  They were actually creating two forms, setting a bunch of styles, and moving the forms about.  One form was rendered in such a way as to look like the vertical line, and the other as the horizontal.  That kinda felt like cheating, but… I'm game.
 
-I tried the same thing with pure, well _mostly_ pure (I still needed the WM\_MOUSE\_LL hook), .NET forms.  For whatever reason, I couldn't get my forms to be any less than 2 pixels wide. '"_That works!_'" you might say.  But, no, not for me.  I wanted 1 pixel.  '"_But, why?_'" you ask.  Because otherwise, the solution isn't any better than the AHK one.  Sigh… moving on…
+I tried the same thing with pure, well _mostly_ pure (I still needed the WM_MOUSE_LL hook), .NET forms.  For whatever reason, I couldn't get my forms to be any less than 2 pixels wide. '"_That works!_'" you might say.  But, no, not for me.  I wanted 1 pixel.  '"_But, why?_'" you ask.  Because otherwise, the solution isn't any better than the AHK one.  Sigh… moving on…
 
 Since AHK uses C++, I opened my browser to the trusty [pinvoke.net](http://www.pinvoke.net/index.aspx).  Ah, the beauty and clutter of well-meaning, but disorganized developers.  Seriously, it's a fantastic resource – especially when combined with MSDN.  I took all of this and started creating a native Win32 API calls from C# to register a new \[window\] class and create it.  \[sidebar: check out my upcoming post [A Complete PInvoke Wrapper for .NET](https://engram404.net/2016/04/13/a-complete-pinvoke-wrapper-for-net/)\] Except….every time I tried to create the class the program unceremoniously crashed.  Ok… not gonna fight with that.  Let's try something else…
 

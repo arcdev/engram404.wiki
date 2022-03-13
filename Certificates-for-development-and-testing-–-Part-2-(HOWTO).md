@@ -42,9 +42,9 @@ I'm assuming you can unzip the archive. I put mine at `c:\tools\openssl` so all 
 Open a command prompt (best to **Run as Administrator**) and navigate to that directory (cd `c:\tools\openssl`)
 
 OpenSSL stores a lot of information in a configuration file. You can either specify the configuration file on the command-line for each command, or we can simply set an environment variable. We'll do the latter.  
-`SET OPENSSL\_CONF=.\certs\config\openssl.cnf`
+`SET OPENSSL_CONF=.\certs\config\openssl.cnf`
 
-`c:\tools\openssl>SET OPENSSL\_CONF=.\certs\config\openssl.cnf`
+`c:\tools\openssl>SET OPENSSL_CONF=.\certs\config\openssl.cnf`
 
 ### Now, we're going to pretend to be the CA (Certificate Authority).
 
@@ -237,10 +237,10 @@ In the real world, we'd send this CSR off to a CA to sign for us.
 
 *   sign the CSR with our CA cert & private key
 
-`openssl ca -cert ./certs/ca/lake-house-root-CA.pem -keyfile ./certs/private/lake-house-root-CA.key -in ./certs/requests/klaatu.csr -out ./certs/newcerts/klaatu.crt -batch -create\_serial`
+`openssl ca -cert ./certs/ca/lake-house-root-CA.pem -keyfile ./certs/private/lake-house-root-CA.key -in ./certs/requests/klaatu.csr -out ./certs/newcerts/klaatu.crt -batch -create_serial`
 
 ```
-C:\tools\openssl>openssl ca -cert ./certs/ca/lake-house-root-CA.pem -keyfile ./certs/private/lake-house-root-CA.key -in ./certs/requests/klaatu.csr -out ./certs/newcerts/klaatu.crt -batch -create\_serial
+C:\tools\openssl>openssl ca -cert ./certs/ca/lake-house-root-CA.pem -keyfile ./certs/private/lake-house-root-CA.key -in ./certs/requests/klaatu.csr -out ./certs/newcerts/klaatu.crt -batch -create_serial
 Using configuration from .\certs\config\openssl.cnf
 Check that the request matches the signature
 Signature ok
@@ -314,7 +314,7 @@ as the Certificate Authority
 
 4.  set the configuration file environment variable
     
-    `SET OPENSSL\_CONF=.\certs\config\openssl.cnf`
+    `SET OPENSSL_CONF=.\certs\config\openssl.cnf`
     
 5.  generate a CA private key (example CA is named **Lake House**
     
@@ -352,7 +352,7 @@ as the Certificate Authority
 
 15.  sign the CSR with the CA private key (produces 2 copies of the output certificate)
     
-`openssl ca -cert ./certs/ca/lake-house-root-CA.pem -keyfile ./certs/private/lake-house-root-CA.key -in ./certs/requests/klaatu.csr -out ./certs/newcerts/klaatu.crt -batch -create\_serial`
+`openssl ca -cert ./certs/ca/lake-house-root-CA.pem -keyfile ./certs/private/lake-house-root-CA.key -in ./certs/requests/klaatu.csr -out ./certs/newcerts/klaatu.crt -batch -create_serial`
     
 
 as the client organization
