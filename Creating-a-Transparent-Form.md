@@ -37,11 +37,11 @@ Here are some other ideas, if you care to play with them:
 
 It turns out that it’s pretty simple to cover the majority of that, by using the Visual Studio designer and the Properties tool. You set things as follows:
 
-*   FormBorderStyle = None
-*   StartPosition = Manual
-*   Location = 0,0
-*   TopMost = True
-*   TransparencyKey = Control (or whatever BackColor is set to; the default is Control)
+*   `FormBorderStyle = None`
+*   `StartPosition = Manual`
+*   `Location = 0,0`
+*   `TopMost = True`
+*   `TransparencyKey = Control` (or whatever `BackColor` is set to; the default is `Control`)
 
 To make this transparent (invisible) form cover the entire screen, you’ll want to set the Width and Height in one of the Form events (like OnLoad). I did this with this code:
 
@@ -51,7 +51,7 @@ Width = bounds.Width;
 Height = bounds.Height;
 ```
 
-Of course, this only works for a single monitor.  For folks with multiple monitors, it actually gets simpler (by using [System.Windows.Forms.SystemInformation.VirtualScreen](https://msdn.microsoft.com/en-us/library/system.windows.forms.systeminformation.virtualscreen(v=vs.110).aspx)):
+Of course, this only works for a single monitor.  For folks with multiple monitors, it actually gets simpler (by using [`System.Windows.Forms.SystemInformation.VirtualScreen`](https://msdn.microsoft.com/en-us/library/system.windows.forms.systeminformation.virtualscreen(v=vs.110).aspx)):
 
 ```cs
 var bounds = SystemInformation.VirtualScreen;
